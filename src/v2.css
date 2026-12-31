@@ -1,0 +1,567 @@
+aside {
+  overflow: hidden;
+}
+.dropdown {
+  overflow-y: auto;
+  max-height: calc(100dvh - 85px);
+}
+@media (min-width: 721px) {
+  .filters > input[type='month'] {
+    max-width: 185px;
+  }
+  .filters > .searchBox {
+    min-width: 155px;
+  }
+  .filters > input {
+    flex: 1;
+    min-width: 0;
+  }
+  .filters > select {
+    max-width: 190px;
+  }
+}
+.skillGroup h3 {
+  margin-top: 6px;
+}
+@media (max-width: 720px) {
+  .settingsLinks .btn {
+    padding: 6px 8px;
+  }
+  .settingsLinks {
+    gap: 7px;
+  }
+}
+.navV2 {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d9e3f1 transparent;
+  min-height: 110px;
+  padding: 4px 12px 12px;
+}
+.navV2 .navGroup {
+  margin-bottom: 9px;
+}
+.navV2 .navLink {
+  height: 36px;
+  margin: 1px 0;
+  padding: 0 11px;
+  gap: 11px;
+  white-space: nowrap;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+}
+.navItem > .icon {
+  width: 22px;
+}
+.navItem .icon svg,
+.navHead svg,
+.navConfig svg {
+  width: 14px;
+  height: 14px;
+}
+.navHead,
+.navConfig {
+  display: flex;
+  justify-content: space-between;
+  color: #7689a4;
+  padding: 10px 12px;
+  width: 100%;
+  font-size: 12px;
+}
+.navConfig {
+  justify-content: flex-start;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-top: 4px;
+  margin-bottom: 4px;
+}
+.navHead:hover,
+.navConfig:hover {
+  color: var(--blue);
+}
+.navEnd {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.navEnd .navLink {
+  height: 35px;
+}
+.navEnd .status {
+  margin-top: 6px;
+  padding: 12px 6px;
+}
+.folded {
+  display: none;
+}
+@media (min-width: 901px) {
+  .compact .navV2 .navHead,
+  .compact .navConfig,
+  .compact .navItem > .icon {
+    display: none;
+  }
+  .compact .folded {
+    display: block;
+  }
+}
+.mentorIcon {
+  color: var(--blue);
+  background: var(--soft);
+}
+.mentorIcon svg {
+  width: 17px !important;
+}
+.summaryStrip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+.summaryStrip button {
+  color: #536c91;
+  font-size: 13px;
+}
+.summaryStrip svg,
+.tag {
+  color: var(--blue);
+}
+.full.rowTools,
+.filePane {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  min-width: 0;
+}
+.rowTools > .actions,
+.rowTools > details,
+.filePane > * {
+  margin-top: 10px;
+}
+.rowTools .btn,
+.filePane .btn,
+.rowTools select,
+.settings > .actions select,
+.settingsLinks select,
+.pageTitle select {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rowTools .btn,
+.filePane .btn {
+  padding: 6px 10px;
+}
+.rowTools details .btn {
+  margin-right: 6px;
+  margin-top: 8px;
+}
+.filePane[open] {
+  max-height: 310px;
+  overflow: auto;
+}
+label.fileBtn:not(.inline) {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+}
+.fileBtn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.filePane label.inline,
+.settings label.inline {
+  overflow-wrap: anywhere;
+}
+.filePane small {
+  display: block;
+}
+.filePane select[multiple],
+select[multiple] {
+  height: 90px;
+}
+.filePane input[type='file'] {
+  height: auto;
+}
+.settingsLinks {
+  margin-bottom: 20px;
+}
+.briefGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 17px 0;
+}
+.briefGrid .card h3 {
+  border-left: 3px solid var(--blue);
+  padding-left: 10px;
+}
+.briefGrid p {
+  margin: 12px 0;
+  color: #566c8c;
+}
+.pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.card + .library,
+.projectInfo + .card,
+.setGrid + .card {
+  margin-top: 18px;
+}
+.sourceRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sourceRow .lineMain {
+  min-width: min(230px, 90%);
+}
+.sourceRow small {
+  white-space: normal;
+}
+.radarRow,
+.jobStats,
+.skillGroup,
+.listV2 {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.radarRow .headline {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0;
+  text-align: left;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tag {
+  background: #ecf3ff;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+.reason,
+.answer {
+  padding: 10px 13px;
+  background: #f4f8ff;
+  color: #415a80;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.radarRow .actions {
+  gap: 7px;
+}
+.path {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.skillNode {
+  align-items: flex-start;
+  flex-direction: column;
+  font-size: 13px;
+  position: relative;
+  background: #f4f8fe;
+  padding: 12px 15px;
+  max-width: 100%;
+  border: 1px solid #d8e6fb;
+  border-radius: 9px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.skillNode + .skillNode:before {
+  content: '→';
+  position: absolute;
+  left: -18px;
+  top: 34%;
+  color: #82a6dc;
+}
+.jobStats > * {
+  margin: 8px 0;
+}
+.kanban {
+  overflow-x: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0 24px;
+}
+.kanban > div {
+  background: #f1f5fa;
+  flex: none;
+  width: 230px;
+  border-radius: 9px;
+  padding: 12px;
+}
+.kanban article {
+  display: grid;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #fff;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.kanban article button {
+  font-weight: 600;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.kanban select {
+  height: 31px;
+  padding: 4px;
+}
+.timelineRow {
+  border-left: 2px solid #bed4fa;
+  padding: 12px 0 0 18px;
+  margin-left: 9px;
+}
+.timelineRow > small {
+  color: var(--blue);
+  font-weight: 600;
+}
+.bars {
+  height: 166px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  justify-content: space-evenly;
+}
+.bars > div {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  justify-items: center;
+  min-width: 0;
+}
+.bars i {
+  background: #4278e3;
+  border-radius: 4px;
+  width: 26px;
+  min-height: 2px;
+}
+.bars small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pairQR {
+  width: 200px;
+  max-width: 100%;
+  margin: auto;
+}
+.settings .searchBox {
+  flex: none;
+}
+.settings input[type='number'],
+.formGrid label > input[type='number'] {
+  max-width: 100%;
+}
+.settings .actions select {
+  flex: 1;
+}
+.settings .btn {
+  white-space: normal;
+}
+.settings {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings > .btn,
+.settings > a {
+  max-width: 100%;
+}
+.settings > .text {
+  text-align: left;
+}
+.listV2 > .entry {
+  padding: 4px 0;
+  border-bottom: none;
+}
+label:has(select[multiple]) {
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .briefGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summaryStrip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .summaryStrip button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .summaryStrip button svg {
+    width: 15px;
+  }
+  .top {
+    gap: 3px;
+    padding: 0 10px;
+  }
+  .top > b {
+    white-space: nowrap;
+    max-width: 100px;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top .icon,
+  .global {
+    width: 29px;
+  }
+  .pageTitle .btn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .pageTitle .actions {
+    gap: 4px;
+  }
+  .filters input:not(.searchBox input) {
+    flex: 1 1 43%;
+  }
+  .filters > select {
+    flex: 1 1 42%;
+    min-width: 105px;
+  }
+  .filters select {
+    max-width: 100%;
+  }
+  .settingsLinks select {
+    max-width: 100%;
+  }
+  .actions.wrap .btn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .navV2 .navLink {
+    height: 40px;
+  }
+  .brand {
+    min-height: 59px;
+  }
+  .bars {
+    gap: 4px;
+  }
+  .bars small {
+    font-size: 10px;
+  }
+  .rowTools {
+    grid-column: 1/-1;
+  }
+  .pageTitle {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 700px) {
+  .navEnd .status {
+    display: none;
+  }
+  .brand {
+    min-height: 55px;
+  }
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --blue: #8db5ff;
+  --ink: #e7efff;
+  --muted: #afbed3;
+  --line: #344660;
+  --soft: #233b60;
+  color: #e2ebf9;
+  background: #101a2a;
+}
+[data-mode='dark']
+  :is(
+    aside,
+    .top,
+    .card,
+    .dialog,
+    .dialog header,
+    .dialog footer,
+    .dropdown,
+    .btn:not(.primary),
+    input,
+    select,
+    textarea,
+    .kanban article,
+    kbd,
+    .global,
+    .calendar
+  ) {
+  background: #19273b;
+  color: #dde8f8;
+  border-color: #33455d;
+}
+[data-mode='dark']
+  :is(
+    .hero,
+    .tip,
+    .week,
+    .month button,
+    .skillNode,
+    .reason,
+    .answer,
+    .tag,
+    .kanban > div,
+    .quick textarea,
+    .navLink.active
+  ) {
+  background: #213655;
+  color: #cbddfc;
+  border-color: #39557c;
+}
+[data-mode='dark'] .ridge {
+  opacity: 0.38;
+}
+[data-mode='dark']
+  :is(
+    .hello h1,
+    .brand,
+    .hello p,
+    .stats b,
+    .stats button > span:last-child,
+    .week span,
+    .week button,
+    .navLink,
+    .summaryStrip button,
+    .briefGrid p,
+    .inline,
+    .formGrid label,
+    .settings label,
+    .excerpt,
+    .focusFilter
+  ) {
+  color: #d4e3fa;
+}
+[data-mode='dark'] :is(.entry, .taskLine, .navEnd, .status, .searchBox, .focusFilter) {
+  border-color: #33455d;
+}
+[data-mode='dark']
+  :is(.btn.primary, .week button.selected, .month .selected, .week button.selected span) {
+  background: #346ad4;
+  color: white;
+}
+[data-mode='dark'] :is(.text, .more, .icon, .navLink, .result, .dropdown button, .week button):hover {
+  background: #2b4466;
+  color: #eaf3ff;
+}
+[data-mode='dark'] .progress > div {
+  background: #354862;
+}
+[data-mode='dark'] :is(.icon, .more, .selectLite, .lineMain small, .navHead, .navConfig) {
+  color: #a9bfdf;
+}
