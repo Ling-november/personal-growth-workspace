@@ -103,6 +103,18 @@ export const schema = fields.extend({
 })
 export type Row = z.infer<typeof schema>
 export type Draft = Partial<Row> & { kind: Kind; quick?: boolean }
+// 用已有的暂停状态和附加字段区分未启动的项目，保持 Windows V2 备份兼容。
+export function projectStatus(d: Draft) {
+  return d.kind === 'project' && d.status === '暂停' && d.meta?.未开始 === '是'
+    ? '未开始'
+    : d.status || '进行中'
+}
+export function setProjectStatus(d: Draft, value: string): Partial<Row> {
+  const meta = { ...d.meta }
+  if (value === '未开始') meta.未开始 = '是'
+  else delete meta.未开始
+  return { status: value === '未开始' ? '暂停' : fields.shape.status.parse(value), meta }
+}
 export const widgets = ['今日任务', '快速记录', '进行中的项目', '目标进度', '关注机会']
 export const settingsSchema = z.object({
   v2: z.record(z.string().max(120), z.string().max(30000)).default({}),

@@ -1,6 +1,7 @@
+import { Voice } from './Voice'
 import { useState, type FormEvent } from 'react'
 import { Plus, Sparkles, Trash2, Download, RefreshCw } from 'lucide-react'
-import { labels, monday, descendants, type Draft, type Row } from '../shared/model'
+import { labels, monday, descendants, projectStatus, setProjectStatus, type Draft, type Row } from '../shared/model'
 import { useSpace, api, ModalBox } from './state'
 import { reports } from '../shared/modules'
 import { Extra, RowActions } from './Extra'
@@ -106,6 +107,10 @@ export function Editor({ initial }: { initial: Draft }) {
     project = k === 'project',
     opp = k === 'opportunity',
     item = k === 'item'
+  const [dictating, setDictating] = useState(false)
+  const [field, chooseField] = useState<'title' | 'body'>(
+    study || diary || report || initial.title ? 'body' : 'title',
+  )
   const [filename, setName] = useState(
     w.settings.filename
       .replaceAll('{日期}', d.due || w.today)
@@ -125,6 +130,7 @@ export function Editor({ initial }: { initial: Draft }) {
     <label className={wide ? 'full' : ''}>
       {label}
       <input
+        onFocus={() => { if (key === 'title' && !dictating) chooseField('title') }}
         type={type}
         value={value(key)}
         required={required}
@@ -187,7 +193,7 @@ export function Editor({ initial }: { initial: Draft }) {
   }
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (asking) return
+    if (asking || dictating) return
     await w.run(async () => {
       const title = d.title?.trim() || (study || diary ? d.body?.trim().split('\n')[0].slice(0, 50) : '')
       await w.save({ ...d, title })
@@ -230,6 +236,19 @@ export function Editor({ initial }: { initial: Draft }) {
               {d.confirmed ? '已确认' : '草稿'}
             </div>
           )}
+          {!w.runtime.remote && <div className="full voiceTools">
+            <Voice pending={setDictating} target={field === 'title' ? ' · 标题' : ' · 正文'}
+              insert={text => {
+                update(old => {
+                  if (field === 'body') return {...old, body: old.body ? old.body + '\n' + text : text}
+                  const title = (old.title || '') + text
+                  return {...old, title: title.slice(0,160),
+                    body: title.length > 160 ? [old.body, title.slice(160)].filter(Boolean).join('\n') : old.body}
+                })
+                chooseField('body')
+              }} />
+            <small>点标题或正文选择输入位置 · Ctrl + Shift + 空格</small>
+          </div>}
           {input(
             'title',
             study || diary
@@ -246,7 +265,17 @@ export function Editor({ initial }: { initial: Draft }) {
             !study && !diary,
             study || diary ? '留空使用正文首行' : '',
           )}
-          {(project || goal || d.group === '学习计划') &&
+          {project && (
+            <label>
+              状态
+              <select aria-label="状态" value={projectStatus(d)} onChange={(e) => set(setProjectStatus(d, e.target.value))}>
+                {['进行中', '未开始', '暂停', '已完成', '归档', '放弃'].map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {(goal || d.group === '学习计划') &&
             select('status', '状态', ['进行中', '暂停', '已完成', '归档', '放弃'])}
           {project && input('role', '个人职责')}
           {project && input('stack', '技术栈 / 团队成员', 'text', true)}
@@ -339,7 +368,9 @@ export function Editor({ initial }: { initial: Draft }) {
                     ? '动机、阻碍和下一步'
                     : '详细描述'}
             <textarea
+              placeholder={study && d.task ? '这次做了什么？\n看到了什么结果，或卡在哪里？\n下一步打算试什么？' : ''}
               required={diary || study || report}
+              onFocus={() => { if (!dictating) chooseField('body') }}
               value={value('body')}
               rows={report ? 12 : study || diary ? 7 : 3}
               maxLength={100000}
@@ -533,7 +564,7 @@ export function Editor({ initial }: { initial: Draft }) {
           <button className="btn" type="button" onClick={dismiss}>
             取消
           </button>
-          <button className="btn primary" disabled={w.busy || asking}>
+          <button className="btn primary" disabled={w.busy || asking || dictating}>
             {report ? (d.confirmed ? '确认保存' : '保存草稿') : '保存'}
           </button>
         </footer>

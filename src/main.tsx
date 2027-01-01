@@ -321,10 +321,10 @@ function App() {
                 <Database />
               </span>
               <div>
-                <b>本地工作空间</b>
+                <b>{w.runtime.shared ? '双系统共享' : '本地工作空间'}</b>
                 <small>
                   <i />
-                  {error ? '连接中断' : '本地存储正常'}
+                  {error ? '连接中断' : w.runtime.shared ? 'Data 盘已连接' : '本地存储正常'}
                 </small>
               </div>
             </div>

@@ -23,3 +23,16 @@ secrets/
 backups/
 qa/
 .DS_Store
+
+android/classes/
+android/build/
+android/*.apk
+*.dex
+*.jks
+*.keystore
+*.onnx
+pair.json
+baseline.json
+*PRIVATE*.json
+*private*.json
+android-signing/

@@ -1,3 +1,4 @@
+import { sharedData } from './shared-data.ts'
 import { DatabaseSync } from 'node:sqlite'
 import { randomUUID, createHash } from 'node:crypto'
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, renameSync, unlinkSync } from 'node:fs'
@@ -74,11 +75,22 @@ function validate(r: Row, rows: Row[]) {
 export class Store {
   db: DatabaseSync
   dir: string
-  constructor(dir = process.env.GROWTH_DATA || 'data') {
-    this.dir = resolve(dir)
+  shared: boolean
+  constructor(dir?: string) {
+    const id = dir === undefined ? process.env.GROWTH_SHARED_ID : ''
+    const location = dir ?? (process.env.GROWTH_DATA || 'data')
+    this.shared = !!id
+    this.dir = resolve(id ? sharedData(id, location, process.env.GROWTH_VOLUME) : location)
     mkdirSync(join(this.dir, 'backups'), { recursive: true, mode: 0o700 })
     this.db = new DatabaseSync(join(this.dir, 'workspace.sqlite'))
-    this.db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;')
+    this.db.exec('PRAGMA busy_timeout=5000;')
+    if (this.shared) {
+      ensure(this.db.prepare('PRAGMA user_version').get()?.user_version === 2, '共享数据库版本不匹配')
+      ensure(this.db.prepare('PRAGMA quick_check').get()?.quick_check === 'ok', '共享数据库检查失败')
+      ensure(this.db.prepare('PRAGMA journal_mode=DELETE').get()?.journal_mode === 'delete',
+        '无法启用双系统事务日志')
+      this.db.exec('PRAGMA synchronous=EXTRA;')
+    } else this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;')
     const version = this.db.prepare('PRAGMA user_version').get()!.user_version
     ensure(Number(version) <= 2, '数据库版本过高，请升级程序')
     if (!version)

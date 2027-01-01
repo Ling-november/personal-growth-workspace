@@ -15,7 +15,7 @@ import {
   Timer,
   Sparkles,
 } from 'lucide-react'
-import { labels, shift, monday, important, soon, type Row } from '../shared/model'
+import { labels, shift, monday, projectStatus, important, soon, type Row } from '../shared/model'
 import { filterText, api, useSpace, type Page } from './state'
 import { RowActions } from './Extra'
 import { Blank, Heading, List, Trash, Progress, Entry } from './elements'
@@ -134,7 +134,7 @@ export function Collection({ page, view }: { page: Exclude<Page, 'home' | 'setti
     diary: ['全部', '回收站'],
     opportunity: ['全部', '已收藏', '已过期'],
     goal: ['全部', '进行中', '已完成', '暂停', '归档', '放弃'],
-    project: ['全部', '进行中', '已完成', '暂停', '归档', '放弃'],
+    project: ['全部', '进行中', '未开始', '已完成', '暂停', '归档', '放弃'],
     report: [
       '全部',
       '草稿',
@@ -192,7 +192,7 @@ export function Collection({ page, view }: { page: Exclude<Page, 'home' | 'setti
       case '回收站':
         return true
       default:
-        return x.group === tab || x.status === tab
+        return page === 'project' ? projectStatus(x) === tab : x.group === tab || x.status === tab
     }
   })
   if (sort === '截止日期') list.sort((a, b) => (a.due || '9').localeCompare(b.due || '9'))
@@ -334,6 +334,7 @@ export function Project({ row: p }: { row: Row }) {
   function create() {
     w.create(tab === '目标' ? 'goal' : tab === '任务' ? 'task' : tab === '学习记录' ? 'study' : 'item', {
       project: p.id,
+      ...(tab === '任务' && projectStatus(p) === '未开始' ? { due: '' } : {}),
       ...(['资料', '问题', '复盘'].includes(tab) ? { group: tab } : {}),
     })
   }
@@ -352,8 +353,11 @@ export function Project({ row: p }: { row: Row }) {
       <section className="card projectInfo">
         <RowActions row={p} />
         <h3>
-          {p.status} {p.due && ' · 截止 ' + p.due}
+          {projectStatus(p)} {p.due && ' · 截止 ' + p.due}
         </h3>
+        {projectStatus(p) === '未开始' && (
+          <p className="tip">准备开始时，点「编辑项目」改为「进行中」，再给第一项任务点星。截止日期可以留空。</p>
+        )}
         {p.meta.里程碑 && <p className="pre">里程碑　{p.meta.里程碑}</p>}
         {p.meta.下一步 && <p>下一步　{p.meta.下一步}</p>}
         <p>{p.body || '可以通过编辑项目补充目标和概览。'}</p>
@@ -435,7 +439,7 @@ export function SettingsPage() {
         <div className="card settings">
           <Heading title="本地数据与备份" icon={HardDrive} />
           <p>
-            每天首次运行时自动备份，保留最近 30 份自动副本。完整备份包含日记，请妥善保管 data/backups
+            每天首次运行时自动备份，保留最近 30 份自动副本。完整备份包含日记，请妥善保管 {w.runtime.shared ? 'D:/PersonalGrowthWorkspace/data/backups' : 'data/backups'}
             中的文件。
           </p>
           <div className="actions wrap">

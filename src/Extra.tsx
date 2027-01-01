@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Paperclip, Link2, Download } from 'lucide-react'
 import { useSpace, api } from './state'
-import { labels, shift, type Row, type Draft } from '../shared/model'
+import { labels, shift, projectStatus, type Row, type Draft } from '../shared/model'
 import { moduleFields, extraFields, options, privateModules, stages, checks } from '../shared/modules'
 import { allowed, content, words, includes, matchJobs } from '../shared/insights'
 
@@ -503,7 +503,7 @@ export function RowActions({ row: r }: { row: Row }) {
           )}
         {k === 'project' && (
           <>
-            {button('添加项目任务', () => task(''))}
+            {button('添加项目任务', () => task('', projectStatus(r) === '未开始' ? '' : r.due || w.today))}
             {button('沉淀作品', () =>
               newEntry('作品集', {
                 body: r.body,

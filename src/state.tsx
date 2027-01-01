@@ -16,6 +16,7 @@ export type Modal = Draft | 'search' | 'alerts' | 'customize' | 'newReport' | nu
 export type State = {
   runtime: {
     remote: boolean
+    shared?: boolean
     logs: { name: string; time: string; detail: string; ok: boolean }[]
     last: string
     usage: { month: string; used: number; calls: number; max: number }

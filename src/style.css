@@ -827,6 +827,17 @@ main {
   gap: 9px;
   padding: 12px 0;
 }
+.taskNote {
+  color: var(--blue);
+}
+@media (max-width: 540px) {
+  .taskLine .priority {
+    display: none;
+  }
+  .taskLine > small {
+    font-size: 11px;
+  }
+}
 .check {
   color: #99abc3;
   width: 24px;
@@ -1556,3 +1567,16 @@ details p {
     display: none;
   }
 }
+
+.voiceInput {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  color:#2056be;background:#e9f1ff;border:1px solid #c7dafe;border-radius:9px;
+  font:inherit;font-size:13px;font-weight:600;line-height:20px;padding:5px 10px;
+  white-space:nowrap;cursor:pointer;min-height:32px;
+}
+.voiceInput svg {width:16px;height:16px}
+.voiceInput.recording {background:#fff0ef;color:#b72c26;border-color:#efb9b6}
+.voiceInput.recording svg {fill:currentColor}
+.voiceInput:disabled {opacity:.7;cursor:progress}
+.voiceTools {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.voiceTools small {font-size:12px;opacity:.76}

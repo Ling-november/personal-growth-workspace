@@ -1,0 +1,12 @@
+[Unit]
+Description=Personal Growth Android LAN Sync
+[Service]
+WorkingDirectory=%h/.local/share/growth-sync
+ExecStart=%h/.local/opt/node-v24.24.0-linux-x64/bin/node server.mjs
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=default.target

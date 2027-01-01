@@ -1,3 +1,4 @@
+import { Voice } from './Voice'
 import { useState, useEffect } from 'react'
 import {
   CalendarDays,
@@ -87,6 +88,7 @@ export function Customize() {
   )
 }
 function Quick() {
+  const [dictating, setDictating] = useState(false)
   const w = useSpace(),
     [body, set] = useState(''),
     [project, choose] = useState('')
@@ -98,6 +100,7 @@ function Quick() {
     return () => window.removeEventListener('quick-saved', reset)
   }, [])
   function submit() {
+    if (dictating) return
     if (!body.trim()) {
       w.notify('请先写下学习内容')
       return
@@ -117,7 +120,9 @@ function Quick() {
   return (
     <section className="card quick">
       <Heading title="快速记录" icon={FilePenLine}>
+        <Voice pending={setDictating} insert={text => set(old => old ? old + '\n' + text : text)} />
         <button
+          disabled={dictating}
           className="icon"
           aria-label="完整编辑"
           title="完整编辑 · 关联任务或 AI 整理"
@@ -155,7 +160,7 @@ function Quick() {
             <option value="new">＋ 新建项目</option>
           </select>
         </label>
-        <button className="btn primary" onClick={submit} disabled={w.busy} title="Ctrl + Enter">
+        <button className="btn primary" onClick={submit} disabled={w.busy || dictating} title="Ctrl + Enter">
           <Send />
           保存记录
         </button>

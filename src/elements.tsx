@@ -19,7 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { labels, progress, type Row, type Kind } from '../shared/model'
+import { labels, progress, projectStatus, type Row, type Kind } from '../shared/model'
 import { useSpace } from './state'
 import { EmptyArt } from './art'
 
@@ -133,12 +133,20 @@ export function TaskLine({ row: r }: { row: Row }) {
         <strong>{r.title}</strong>
         {(p || g || r.body) && <small>{[p?.title, g?.title, r.body].filter(Boolean).join(' · ')}</small>}
       </button>
+      <button
+        className="icon taskNote"
+        aria-label={'写学习记录 · ' + r.title}
+        title="写学习记录，自动关联此任务"
+        onClick={() => w.create('study', { task: r.id, project: r.project, title: r.title })}
+      >
+        <NotebookPen />
+      </button>
       <em className={'priority p' + r.priority}>
         <Flag size={13} />
         {r.priority}
       </em>
       <small className={r.due && r.due < w.today && !r.done ? 'danger' : ''}>
-        {r.due ? r.due.slice(5) : '未安排'}
+        {r.due ? r.due.slice(5) : is ? '无截止日' : '未安排'}
       </small>
       <button
         className={'icon ' + (is ? 'gold' : '')}
@@ -167,7 +175,7 @@ export function Entry({ row: r, compact = false }: { row: Row; compact?: boolean
     r.group,
     w.lookup(r.project)?.title,
     r.kind === 'goal' ? w.lookup(r.parent)?.title : null,
-    prog ? r.status : null,
+    prog ? projectStatus(r) : null,
     opp ? r.source || '来源未知' : null,
     r.date,
     r.due ? '至 ' + r.due : opp ? '截止未知' : '',

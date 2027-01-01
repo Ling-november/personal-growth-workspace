@@ -10,6 +10,8 @@
 
 ## 先打开工作台
 
+**Ubuntu 桌面版** 参阅 [安装与启动](ubuntu/README.md)。在源码目录执行 `bash ubuntu/install.sh`，安装后可直接从桌面和应用菜单打开。
+
 **本机 Windows** 双击同目录的 `启动工作台.cmd`，首次缺少依赖时会运行安装和构建。保留启动窗口，在浏览器使用 [http://127.0.0.1:3210](http://127.0.0.1:3210)。正常关闭用 Ctrl+C。若服务已经运行，直接访问网址即可。不要重复启动。关闭浏览器标签页不会关掉服务。
 
 **在另一台 Windows 或 Ubuntu 上安装** 需要 Node.js 24.14 以上的 24 系列、npm、现代浏览器、中文字体和一个可写的本地目录。解压后进入包含 package.json 的目录。Windows PowerShell 若禁止 npm.ps1，改用 npm.cmd。
@@ -157,3 +159,13 @@ GROWTH_DATA=data/demo npm start
 ## 后续维护
 
 先看技术学习指南。新增功能时按共享类型、服务端校验、界面、测试的顺序进行。数据库迁移使用 PRAGMA user_version，旧版本数据要做兼容与恢复测试。当前单用户版本对普通记录按全量读取，记录很多时优先改为分表、分页和索引。V2 已加入附件、采集和深色主题。云同步、PWA、多人协作与公网服务未启用。接口、依赖、限制和未完成项见 V2 文档。
+
+## Android V2.3 与 Ubuntu
+
+[安卓安装包](releases/Growth-V2.3.apk) · [SHA-256 校验](releases/SHA256SUMS) · [移动端源码](android/)
+
+在仓库根目录运行 `sha256sum -c releases/SHA256SUMS` 校验安装包。自行构建时将 SDK 指向含 android-14/（构建工具）和 android-34/android.jar 的目录，运行 `bash android/build.sh`。新签名无法覆盖原签名版本，卸载前请导出数据。
+
+局域网同步代码见 ubuntu/sync。将该目录内容复制到用户私有目录 ~/.local/share/growth-sync，进入该目录后首次运行 `python3 create.py 本机局域网IPv4地址`。只向自己的手机传输 pair.json，切勿公开。服务模板使用 Node 24，仓库不在 ~/文档/personal-growth-workspace 时需配置 GROWTH_REPO 为仓库绝对路径。手机同步无需挂载 Windows 分区。
+
+桌面中文语音输入快捷键为 Ctrl+Shift+Space。将 ubuntu/voice/transcribe.py 放入 ~/.local/opt/growth-dictation，同目录放置 [Paraformer 中文模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09.tar.bz2) 的 model.int8.onnx 和 tokens.txt。在该目录用系统 Python 3.10 运行 `/usr/bin/python3 -m pip install --target ./lib --only-binary=:all: sherpa-onnx==1.12.40 numpy==1.26.4`。

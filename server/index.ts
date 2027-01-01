@@ -1,3 +1,4 @@
+import { installVoice } from './voice.ts'
 import express from 'express'
 import { spawn } from 'node:child_process'
 import type { ErrorRequestHandler } from 'express'
@@ -44,6 +45,7 @@ app.use((req, res, next) => {
   next()
 })
 app.use(express.json({ limit: '9mb' }))
+installVoice(app)
 let running = false
 let maintenance = ''
 function log(source: string, e: unknown) {
@@ -72,12 +74,13 @@ function jobs() {
     maintenance = '备份或定时任务异常，请检查数据目录和可用空间'
   }
 }
-app.get('/api/health', (_, res) => res.json({ service: 'growth-workspace', pid: process.pid }))
+app.get('/api/health', (_, res) => res.json({ service: 'growth-workspace', pid: process.pid, shared: db.shared }))
 app.get('/api/state', (req, res) =>
   res.json({
     rows: db.rows(),
     runtime: {
       remote: remote(req),
+      shared: db.shared,
       logs: JSON.parse(db.runtime('logs') || '[]'),
       last: db.runtime('lastTick'),
       usage: usage(db),
@@ -262,9 +265,9 @@ app.listen(port, '127.0.0.1', async (err?: Error) => {
         redirect: 'error',
         signal: AbortSignal.timeout(1500),
       })
-        .then((r) => r.json() as Promise<{ service: string }>)
+        .then((r) => r.json() as Promise<{ service: string; shared?: boolean }>)
         .catch(() => null)
-      if (info?.service === 'growth-workspace') {
+      if (info?.service === 'growth-workspace' && !!info.shared === db.shared) {
         openBrowser()
         return
       }
